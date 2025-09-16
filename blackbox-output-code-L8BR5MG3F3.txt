@@ -1,0 +1,630 @@
+import { useState } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "/components/ui/card";
+import { Button } from "/components/ui/button";
+import { Input } from "/components/ui/input";
+import { Textarea } from "/components/ui/textarea";
+import { Label } from "/components/ui/label";
+
+export default function LavaderoLavamar() {
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [activeGalleryImage, setActiveGalleryImage] = useState(0);
+
+  const testimonials = [
+    {
+      name: "María González",
+      text: "Excelente servicio de lavandería, mi ropa quedó impecable y con un aroma fresco increíble. Definitivamente vuelvo.",
+      rating: 5
+    },
+    {
+      name: "Carlos Rodríguez",
+      text: "El planchado de mis camisas es perfecto, parecen nuevas. Muy profesional el trabajo que realizan.",
+      rating: 5
+    },
+    {
+      name: "Ana López",
+      text: "Servicio rápido y eficiente. El lavado por kilo es muy conveniente y los precios son justos.",
+      rating: 5
+    }
+  ];
+
+  const galleryImages = [
+    {
+      url: "https://placeholder-image-service.onrender.com/image/600x400?prompt=Lavamar storefront with white dimensional letters spelling Lavamar on dark facade, green Lavanderia directional sign with arrow pointing up, glass window display and concrete exterior&id=9c59e28f-724e-4f18-94f9-cdf9672480b8&customer_id=cus_T3sitqVBRmM2Ik",
+      alt: "Lavamar storefront featuring white dimensional letters spelling Lavamar on dark facade, green Lavanderia directional sign with upward arrow, and glass window display"
+    },
+    {
+      url: "https://placeholder-image-service.onrender.com/image/600x400?prompt=Lavamar business storefront exterior showing LAVADERO text on glass window, green Lavanderia sign with arrow, white decorative planters with flowers on sidewalk&id=9c59e28f-724e-4f18-94f9-cdf9672480b8&customer_id=cus_T3sitqVBRmM2Ik",
+      alt: "Lavamar business storefront exterior with LAVADERO text on glass window, green Lavanderia directional sign, and white decorative planters with flowers on sidewalk"
+    },
+    {
+      url: "https://placeholder-image-service.onrender.com/image/600x400?prompt=Professional laundry folding station with neatly organized clean clothes and linens&id=9c59e28f-724e-4f18-94f9-cdf9672480b8&customer_id=cus_T3sitqVBRmM2Ik",
+      alt: "Professional laundry folding station with neatly organized clean clothes and linens"
+    },
+    {
+      url: "https://placeholder-image-service.onrender.com/image/600x400?prompt=Industrial washing machines and dryers in clean professional laundry facility&id=9c59e28f-724e-4f18-94f9-cdf9672480b8&customer_id=cus_T3sitqVBRmM2Ik",
+      alt: "Industrial washing machines and dryers in clean professional laundry facility"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-white relative overflow-hidden">
+      {/* Animated Bubbles Background */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <div className="bubble bubble-1"></div>
+        <div className="bubble bubble-2"></div>
+        <div className="bubble bubble-3"></div>
+        <div className="bubble bubble-4"></div>
+        <div className="bubble bubble-5"></div>
+        <div className="bubble bubble-6"></div>
+      </div>
+
+      <style jsx>{`
+        .bubble {
+          position: absolute;
+          background: rgba(0, 191, 255, 0.1);
+          border-radius: 50%;
+          animation: float 6s ease-in-out infinite;
+        }
+        
+        .bubble-1 {
+          width: 60px;
+          height: 60px;
+          left: 10%;
+          animation-delay: 0s;
+          animation-duration: 8s;
+        }
+        
+        .bubble-2 {
+          width: 40px;
+          height: 40px;
+          left: 20%;
+          animation-delay: 2s;
+          animation-duration: 6s;
+        }
+        
+        .bubble-3 {
+          width: 80px;
+          height: 80px;
+          left: 70%;
+          animation-delay: 1s;
+          animation-duration: 10s;
+        }
+        
+        .bubble-4 {
+          width: 30px;
+          height: 30px;
+          left: 80%;
+          animation-delay: 3s;
+          animation-duration: 7s;
+        }
+        
+        .bubble-5 {
+          width: 50px;
+          height: 50px;
+          left: 60%;
+          animation-delay: 4s;
+          animation-duration: 9s;
+        }
+        
+        .bubble-6 {
+          width: 35px;
+          height: 35px;
+          left: 40%;
+          animation-delay: 5s;
+          animation-duration: 8s;
+        }
+        
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(100vh) scale(0);
+            opacity: 0;
+          }
+          10% {
+            opacity: 1;
+            transform: translateY(90vh) scale(1);
+          }
+          90% {
+            opacity: 1;
+            transform: translateY(-10vh) scale(1);
+          }
+          100% {
+            transform: translateY(-20vh) scale(0);
+            opacity: 0;
+          }
+        }
+      `}</style>
+
+      {/* Header */}
+      <header className="relative z-10 bg-white/95 backdrop-blur-sm shadow-sm sticky top-0">
+        <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <div className="w-10 h-10 bg-sky-400 rounded-full flex items-center justify-center">
+              <div className="w-6 h-6 bg-white rounded-full opacity-80"></div>
+            </div>
+            <h1 className="text-2xl font-bold text-sky-600">Lavamar</h1>
+          </div>
+          
+          <nav className="hidden md:flex items-center space-x-8">
+            <a href="#inicio" className="text-gray-700 hover:text-sky-600 transition-colors">Inicio</a>
+            <a href="#servicios" className="text-gray-700 hover:text-sky-600 transition-colors">Servicios</a>
+            <a href="#precios" className="text-gray-700 hover:text-sky-600 transition-colors">Precios</a>
+            <a href="#galeria" className="text-gray-700 hover:text-sky-600 transition-colors">Galería</a>
+            <a href="#contacto" className="text-gray-700 hover:text-sky-600 transition-colors">Contacto</a>
+          </nav>
+
+          <Button className="bg-sky-500 hover:bg-sky-600 text-white">
+            Reservar Turno
+          </Button>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section id="inicio" className="relative z-10 text-white py-32 overflow-hidden" style={{background: '#00BFFF'}}>
+        <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
+          <h1 className="relative z-10 inline-block text-white font-bold mb-5 px-5 py-2 rounded-2xl shadow-lg" 
+              style={{
+                fontSize: '5em',
+                border: '5px solid #00BFFF',
+                boxShadow: '0 0 20px rgba(0,191,255,0.6)'
+              }}>
+            Lavamar
+          </h1>
+          <p className="relative z-10 text-xl mb-8">
+            Limpieza y confort en un solo lugar
+          </p>
+          <a href="#servicios" className="relative z-10 inline-block bg-black text-white font-bold py-3 px-8 rounded-full hover:bg-gray-800 transition-all duration-300 hover:shadow-lg text-lg">
+            Conocer servicios
+          </a>
+        </div>
+        
+        {/* Hero Bubbles */}
+        <div className="hero-bubble" style={{left: '10%', width: '40px', height: '40px', animationDuration: '8s'}}></div>
+        <div className="hero-bubble" style={{left: '30%', width: '25px', height: '25px', animationDuration: '10s'}}></div>
+        <div className="hero-bubble" style={{left: '50%', width: '50px', height: '50px', animationDuration: '12s'}}></div>
+        <div className="hero-bubble" style={{left: '70%', width: '35px', height: '35px', animationDuration: '9s'}}></div>
+        <div className="hero-bubble" style={{left: '90%', width: '20px', height: '20px', animationDuration: '11s'}}></div>
+        
+        <style jsx>{`
+          .hero-bubble {
+            position: absolute;
+            bottom: -50px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            animation: rise linear infinite;
+          }
+          
+          @keyframes rise {
+            0% { 
+              transform: translateY(0) scale(0.5); 
+              opacity: 0; 
+            }
+            30% { 
+              opacity: 1; 
+            }
+            100% { 
+              transform: translateY(-800px) scale(1); 
+              opacity: 0; 
+            }
+          }
+        `}</style>
+      </section>
+
+      
+
+      {/* Services Section */}
+      <section id="servicios" className="relative z-10 py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4">
+          <h4 className="text-3xl font-bold text-center mb-12 text-gray-800">
+            Nuestros Servicios
+          </h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Card className="hover:shadow-lg transition-shadow border-sky-200">
+              <CardHeader>
+                <div className="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center mb-4">
+                  <div className="w-6 h-6 bg-sky-500 rounded-full"></div>
+                </div>
+                <CardTitle className="text-sky-700">Lavado y Secado</CardTitle>
+                <CardDescription>
+                  Limpieza completa de ropa con productos de calidad y secado profesional.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="hover:shadow-lg transition-shadow border-sky-200">
+              <CardHeader>
+                <div className="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center mb-4">
+                  <div className="w-6 h-6 bg-sky-500 rounded-full opacity-70"></div>
+                </div>
+                <CardTitle className="text-sky-700">Solo Lavado</CardTitle>
+                <CardDescription>
+                  Servicio rápido y práctico para quienes necesitan únicamente lavar su ropa.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="hover:shadow-lg transition-shadow border-sky-200">
+              <CardHeader>
+                <div className="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center mb-4">
+                  <div className="w-6 h-6 bg-sky-500 rounded-full opacity-50"></div>
+                </div>
+                <CardTitle className="text-sky-700">Solo Secado</CardTitle>
+                <CardDescription>
+                  Ideal para ropa ya lavada que requiere un secado profesional.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="hover:shadow-lg transition-shadow border-sky-200">
+              <CardHeader>
+                <div className="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center mb-4">
+                  <div className="w-6 h-6 bg-sky-500 rounded-sm"></div>
+                </div>
+                <CardTitle className="text-sky-700">Alquiler de Sábanas 1 Plaza</CardTitle>
+                <CardDescription>
+                  Juego completo de sábanas para cama de 1 plaza, ideal para departamentos temporarios.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="hover:shadow-lg transition-shadow border-sky-200">
+              <CardHeader>
+                <div className="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center mb-4">
+                  <div className="w-6 h-6 bg-sky-500 rounded-sm opacity-80"></div>
+                </div>
+                <CardTitle className="text-sky-700">Alquiler de Sábanas 2 Plazas</CardTitle>
+                <CardDescription>
+                  Juego completo de sábanas para cama de 2 plazas, perfecto para parejas o familias.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="hover:shadow-lg transition-shadow border-sky-200">
+              <CardHeader>
+                <div className="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center mb-4">
+                  <div className="w-6 h-6 bg-sky-500 rounded"></div>
+                </div>
+                <CardTitle className="text-sky-700">Alquiler de Toallones</CardTitle>
+                <CardDescription>
+                  Toallones grandes y suaves, ideales para la playa o después del baño.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="hover:shadow-lg transition-shadow border-sky-200">
+              <CardHeader>
+                <div className="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center mb-4">
+                  <div className="w-6 h-6 bg-sky-500 rounded opacity-60"></div>
+                </div>
+                <CardTitle className="text-sky-700">Alquiler de Toallas</CardTitle>
+                <CardDescription>
+                  Toallas de mano y de baño, limpias e higienizadas, listas para usar.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Prices Section */}
+      <section id="precios" className="relative z-10 py-20 bg-sky-50">
+        <div className="max-w-7xl mx-auto px-4">
+          <h3 className="text-3xl font-bold text-center mb-12 text-gray-800">
+            Precios y Promociones
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Card className="bg-white border-sky-200">
+              <CardHeader>
+                <CardTitle className="text-sky-700">Solo Lavado</CardTitle>
+                <div className="text-3xl font-bold text-sky-600">$8,000<span className="text-lg">/canasto</span></div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 text-sm text-gray-600">
+                  <li>• Lavado con detergente premium</li>
+                  <li>• Suavizante incluido</li>
+                  <li>• Clasificación por tipo de tela</li>
+                  <li>• Canasto de aproximadamente 8kg</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-sky-200 ring-2 ring-sky-300">
+              <CardHeader>
+                <div className="bg-sky-500 text-white px-2 py-1 rounded text-xs font-semibold mb-2 w-fit">
+                  MÁS POPULAR
+                </div>
+                <CardTitle className="text-sky-700">Lavado + Secado</CardTitle>
+                <div className="text-3xl font-bold text-sky-600">
+                  $15,000<span className="text-lg">/canasto</span>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 text-sm text-gray-600">
+                  <li>• Lavado completo premium</li>
+                  <li>• Secado profesional</li>
+                  <li>• Doblado y organizado</li>
+                  <li>• Canasto de aproximadamente 8kg</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-sky-200">
+              <CardHeader>
+                <CardTitle className="text-sky-700">Solo Secado</CardTitle>
+                <div className="text-3xl font-bold text-sky-600">$8,000<span className="text-lg">/canasto</span></div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 text-sm text-gray-600">
+                  <li>• Secado completo</li>
+                  <li>• Doblado incluido</li>
+                  <li>• Separación por tipo de prenda</li>
+                  <li>• Canasto de aproximadamente 8kg</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-sky-200">
+              <CardHeader>
+                <CardTitle className="text-sky-700">Acolchado 1 Plaza</CardTitle>
+                <div className="text-3xl font-bold text-sky-600">$20,000<span className="text-lg">/unidad</span></div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 text-sm text-gray-600">
+                  <li>• Lavado y secado completo</li>
+                  <li>• Acolchado de 1 plaza</li>
+                  <li>• Tratamiento especializado</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-sky-200">
+              <CardHeader>
+                <CardTitle className="text-sky-700">Acolchado 2 Plazas</CardTitle>
+                <div className="text-3xl font-bold text-sky-600">$30,000<span className="text-lg">/unidad</span></div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 text-sm text-gray-600">
+                  <li>• Lavado y secado completo</li>
+                  <li>• Acolchado de 2 plazas</li>
+                  <li>• Tratamiento especializado</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-sky-200">
+              <CardHeader>
+                <CardTitle className="text-sky-700">Alquiler Sábanas 1 Plaza</CardTitle>
+                <div className="text-3xl font-bold text-sky-600">$15,000<span className="text-lg">/semana</span></div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 text-sm text-gray-600">
+                  <li>• Juego completo 1 plaza</li>
+                  <li>• Incluye funda de almohada</li>
+                  <li>• Recién lavado e higienizado</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-sky-200">
+              <CardHeader>
+                <CardTitle className="text-sky-700">Alquiler Sábanas 2 Plazas</CardTitle>
+                <div className="text-3xl font-bold text-sky-600">$20,000<span className="text-lg">/semana</span></div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 text-sm text-gray-600">
+                  <li>• Juego completo 2 plazas</li>
+                  <li>• Incluye 2 fundas de almohada</li>
+                  <li>• Recién lavado e higienizado</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-sky-200">
+              <CardHeader>
+                <CardTitle className="text-sky-700">Alquiler Toallones</CardTitle>
+                <div className="text-3xl font-bold text-sky-600">$10,000<span className="text-lg">/semana</span></div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 text-sm text-gray-600">
+                  <li>• Toallón de playa grande</li>
+                  <li>• 100% algodón absorbente</li>
+                  <li>• Higienizado y suave</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-sky-200">
+              <CardHeader>
+                <CardTitle className="text-sky-700">Alquiler Toallas</CardTitle>
+                <div className="text-3xl font-bold text-sky-600">$8,000<span className="text-lg">/semana</span></div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 text-sm text-gray-600">
+                  <li>• Toalla de baño mediana</li>
+                  <li>• Material suave y absorbente</li>
+                  <li>• Higienizada y lista para usar</li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section id="galeria" className="relative z-10 py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4">
+          <h3 className="text-3xl font-bold text-center mb-12 text-gray-800">
+            Galería
+          </h3>
+          
+          <div className="relative">
+            <div className="overflow-hidden rounded-lg">
+              <img
+                src={galleryImages[activeGalleryImage].url}
+                alt={galleryImages[activeGalleryImage].alt}
+                className="w-full h-96 object-cover"
+              />
+            </div>
+            
+            <div className="flex justify-center mt-6 space-x-2">
+              {galleryImages.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setActiveGalleryImage(index)}
+                  className={`w-3 h-3 rounded-full transition-colors ${
+                    activeGalleryImage === index ? 'bg-sky-500' : 'bg-gray-300'
+                  }`}
+                />
+              ))}
+            </div>
+            
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+              <img
+                src="https://placeholder-image-service.onrender.com/image/300x200?prompt=Lavamar storefront with white dimensional letters on dark facade, green Lavanderia sign with arrow pointing up&id=9c59e28f-724e-4f18-94f9-cdf9672480b8&customer_id=cus_T3sitqVBRmM2Ik"
+                alt="Lavamar storefront with white dimensional letters on dark facade and green Lavanderia sign with upward arrow"
+                className="w-full h-32 object-cover rounded"
+              />
+              <img
+                src="https://placeholder-image-service.onrender.com/image/300x200?prompt=Lavamar business exterior with LAVADERO text on glass window, green directional sign and white flower planters on sidewalk&id=9c59e28f-724e-4f18-94f9-cdf9672480b8&customer_id=cus_T3sitqVBRmM2Ik"
+                alt="Lavamar business exterior showing LAVADERO text on glass window, green directional sign and white flower planters on sidewalk"
+                className="w-full h-32 object-cover rounded"
+              />
+              <img
+                src="https://placeholder-image-service.onrender.com/image/300x200?prompt=Stack of perfectly folded clean towels and bed linens in white and pastel colors&id=9c59e28f-724e-4f18-94f9-cdf9672480b8&customer_id=cus_T3sitqVBRmM2Ik"
+                alt="Stack of perfectly folded clean towels and bed linens in white and pastel colors"
+                className="w-full h-32 object-cover rounded"
+              />
+              <img
+                src="https://placeholder-image-service.onrender.com/image/300x200?prompt=Clean organized laundry baskets with sorted clothes ready for pickup&id=9c59e28f-724e-4f18-94f9-cdf9672480b8&customer_id=cus_T3sitqVBRmM2Ik"
+                alt="Clean organized laundry baskets with sorted clothes ready for pickup"
+                className="w-full h-32 object-cover rounded"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="relative z-10 py-20 bg-sky-50">
+        <div className="max-w-7xl mx-auto px-4">
+          <h3 className="text-3xl font-bold text-center mb-12 text-gray-800">
+            Lo que dicen nuestros clientes
+          </h3>
+          
+          <div className="max-w-2xl mx-auto">
+            <Card className="bg-white border-sky-200">
+              <CardContent className="p-8 text-center">
+                <div className="flex justify-center mb-4">
+                  {[...Array(testimonials[activeTestimonial].rating)].map((_, i) => (
+                    <span key={i} className="text-yellow-400 text-xl">⭐</span>
+                  ))}
+                </div>
+                <p className="text-lg text-gray-700 mb-4 italic">
+                  "{testimonials[activeTestimonial].text}"
+                </p>
+                <p className="font-semibold text-sky-700">
+                  - {testimonials[activeTestimonial].name}
+                </p>
+              </CardContent>
+            </Card>
+            
+            <div className="flex justify-center mt-6 space-x-2">
+              {testimonials.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setActiveTestimonial(index)}
+                  className={`w-3 h-3 rounded-full transition-colors ${
+                    activeTestimonial === index ? 'bg-sky-500' : 'bg-gray-300'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contacto" className="relative z-10 py-20 bg-sky-50">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+          <h2 className="text-4xl font-bold mb-12 text-sky-600">
+            Contacto
+          </h2>
+          
+          {/* Contact Info */}
+          <div className="mb-12 text-lg leading-relaxed text-gray-700">
+            <p><strong>Teléfono:</strong> <a href="tel:+542254488903" className="text-black font-bold hover:text-sky-500 transition-colors">+54 2254 48 8903</a></p>
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/542267529888" target="_blank" className="text-black font-bold hover:text-sky-500 transition-colors">+54 2267 52 9888</a></p>
+            <p><strong>Dirección:</strong> Av. Bunge 333, Local 11</p>
+            <p><strong>Horarios:</strong> Lun-Dom de 9:00 - 21:00</p>
+          </div>
+          
+          {/* Contact Form */}
+          <div className="max-w-md mx-auto mb-12">
+            <form className="space-y-4">
+              <Input type="text" placeholder="Nombre" required className="p-3 rounded-lg border border-gray-300" />
+              <Input type="tel" placeholder="Teléfono" required className="p-3 rounded-lg border border-gray-300" />
+              <Textarea placeholder="Mensaje" rows={4} required className="p-3 rounded-lg border border-gray-300" />
+              <button type="submit" className="w-full bg-black text-white font-bold py-3 px-6 rounded-full hover:bg-gray-800 transition-all duration-300">
+                Enviar mensaje
+              </button>
+            </form>
+          </div>
+          
+          {/* Map Container */}
+          <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-xl">
+            <iframe 
+              src="https://maps.google.com/maps?q=Av.%20Bunge%20333,%20Local%2011&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              width="100%" 
+              height="400" 
+              style={{border: 0}} 
+              allowFullScreen 
+              loading="lazy"
+              className="w-full"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="relative z-10 bg-sky-600 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+              <div className="flex items-center space-x-2 mb-4">
+                <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                  <div className="w-4 h-4 bg-sky-400 rounded-full"></div>
+                </div>
+                <h4 className="text-xl font-bold">Lavamar</h4>
+              </div>
+              <p className="text-sky-100">
+                Tu lavandería de confianza. Cuidamos tu ropa con la máxima calidad.
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Enlaces Rápidos</h4>
+              <ul className="space-y-2 text-sky-100">
+                <li><a href="#inicio" className="hover:text-white transition-colors">Inicio</a></li>
+                <li><a href="#servicios" className="hover:text-white transition-colors">Servicios</a></li>
+                <li><a href="#precios" className="hover:text-white transition-colors">Precios</a></li>
+                <li><a href="#contacto" className="hover:text-white transition-colors">Contacto</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Redes Sociales</h4>
+              <div className="flex space-x-4">
+                <a href="#" className="text-sky-100 hover:text-white transition-colors">Facebook</a>
+                <a href="#" className="text-sky-100 hover:text-white transition-colors">Instagram</a>
+                <a href="#" className="text-sky-100 hover:text-white transition-colors">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+          
+          <div className="border-t border-sky-500 mt-8 pt-8 text-center text-sky-100">
+            <p>&copy; 2025 Lavadero Lavamar. Todos los derechos reservados.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
